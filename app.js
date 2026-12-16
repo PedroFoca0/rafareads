@@ -398,6 +398,14 @@ if (typeof document !== "undefined") {
     var el = $("loginStatus");
     el.textContent = msg; el.className = "status " + (kind || "");
   }
+  function setPasswordStatus(msg, kind) {
+    var el = $("passwordStatus");
+    el.textContent = msg; el.className = "status " + (kind || "");
+  }
+  function clearPasswordFields() {
+    $("newPassword").value = "";
+    $("confirmPassword").value = "";
+  }
 
   function openEditor() {
     draft = JSON.parse(JSON.stringify(content));
@@ -431,7 +439,11 @@ if (typeof document !== "undefined") {
   $("loginModal").addEventListener("click", function (e) {
     if (e.target === $("loginModal")) $("loginModal").hidden = true;
   });
-  $("closeEditorBtn").addEventListener("click", function () { $("editor").hidden = true; });
+  $("closeEditorBtn").addEventListener("click", function () {
+    clearPasswordFields();
+    setPasswordStatus("", "");
+    $("editor").hidden = true;
+  });
 
   $("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -461,8 +473,42 @@ if (typeof document !== "undefined") {
 
   $("logoutBtn").addEventListener("click", function () {
     if (!sb) return;
+    clearPasswordFields();
+    setPasswordStatus("", "");
     sb.auth.signOut().then(function () {
       user = null; draft = null; updateAuthUi();
+    });
+  });
+
+  $("passwordForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!sb || !user) {
+      setPasswordStatus("Você precisa entrar com login e senha para trocar a senha.", "err");
+      return;
+    }
+    var newPassword = $("newPassword").value;
+    if (newPassword.length < 8) {
+      setPasswordStatus("A nova senha precisa ter pelo menos 8 caracteres.", "err");
+      return;
+    }
+    if (newPassword !== $("confirmPassword").value) {
+      setPasswordStatus("A confirmação não bate com a nova senha. Confira e tente de novo.", "err");
+      return;
+    }
+    var btn = $("changePasswordBtn");
+    btn.disabled = true;
+    setPasswordStatus("Trocando a senha…", "");
+    sb.auth.updateUser({ password: newPassword }).then(function (res) {
+      btn.disabled = false;
+      if (res.error) {
+        setPasswordStatus("Não consegui trocar a senha: " + res.error.message, "err");
+        return;
+      }
+      clearPasswordFields();
+      setPasswordStatus("Senha trocada! Da próxima vez, entre com a nova senha. 💗", "ok");
+    }).catch(function () {
+      btn.disabled = false;
+      setPasswordStatus("Algo deu errado ao trocar a senha. Tente de novo.", "err");
     });
   });
 

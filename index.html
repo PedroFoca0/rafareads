@@ -41,6 +41,20 @@
       <div class="editor-actions">
         <button id="saveBtn" class="btn btn-primary" type="button">Salvar alterações</button>
       </div>
+      <fieldset>
+        <legend>Trocar minha senha</legend>
+        <p>Depois do primeiro login, troque a senha por uma só sua, com pelo menos 8 caracteres.</p>
+        <form id="passwordForm">
+          <label>Nova senha
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label>Confirmar nova senha
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <p id="passwordStatus" class="status" role="status"></p>
+          <button id="changePasswordBtn" class="btn btn-primary" type="submit">Trocar senha</button>
+        </form>
+      </fieldset>
     </section>
   </main>
 

@@ -1,7 +1,7 @@
-// Preencha com os dados do projeto Supabase (Settings > API).
-// Use SOMENTE a Project URL e a anon/public key.
-// NUNCA coloque aqui a service_role key nem qualquer senha.
+// Configuração pública do projeto Supabase Rafaelareads.
+// Somente Project URL + chave pública (publishable/anon), que podem ficar no site.
+// NUNCA coloque aqui a service_role/secret key nem qualquer senha.
 window.RAFA_READS_CONFIG = {
-  SUPABASE_URL: "COLE_AQUI_A_PROJECT_URL",
-  SUPABASE_ANON_KEY: "COLE_AQUI_A_ANON_KEY"
+  SUPABASE_URL: "https://neqjfiayifoixpoaexny.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_fwtWKufl08sGWiW77Tk_zQ_V6zL46nJ"
 };

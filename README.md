@@ -70,6 +70,7 @@ Supabase (banco + login) para salvar as edições.
    de parcerias.
 4. Toca em **Salvar alterações**. Pronto: já está valendo para qualquer visitante.
 5. **Sair** encerra a sessão no aparelho.
+6. Depois do primeiro login, ela pode trocar a senha na seção **Trocar minha senha** da área de edição (mínimo de 8 caracteres).
 
 ## Testes
 
