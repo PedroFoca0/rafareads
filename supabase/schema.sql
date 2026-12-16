@@ -16,6 +16,10 @@ create table if not exists public.site_content (
 
 alter table public.site_content enable row level security;
 
+-- Privilégios da tabela (o RLS abaixo decide quais linhas cada papel alcança).
+grant select on public.site_content to anon, authenticated;
+grant insert, update on public.site_content to authenticated;
+
 -- Leitura pública: qualquer visitante vê o conteúdo salvo.
 drop policy if exists "site_content leitura publica" on public.site_content;
 create policy "site_content leitura publica"
